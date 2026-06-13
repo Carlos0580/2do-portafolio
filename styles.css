@@ -1,0 +1,605 @@
+/* =========================
+   VARIABLES GLOBALES
+========================= */
+
+:root {
+
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --card-bg: rgba(22, 27, 34, 0.9);
+
+    --text-primary: #ffffff;
+    --text-secondary: #c9d1d9;
+
+    --cyan: #00e5ff;
+    --blue: #1e90ff;
+    --green: #00ff88;
+    --yellow: #ffd700;
+
+    --border: rgba(0, 229, 255, 0.3);
+
+    --shadow:
+        0 0 10px rgba(0, 229, 255, 0.4),
+        0 0 20px rgba(0, 229, 255, 0.2);
+
+    --transition: 0.4s ease;
+}
+
+/* =========================
+   MODO CLARO
+========================= */
+
+[data-theme="light"] {
+
+    --bg-primary: #f4f7fa;
+    --bg-secondary: #ffffff;
+    --card-bg: rgba(255, 255, 255, 0.95);
+
+    --text-primary: #111111;
+    --text-secondary: #333333;
+
+    --border: rgba(30, 144, 255, 0.25);
+
+    --shadow:
+        0 0 10px rgba(30, 144, 255, 0.15),
+        0 0 20px rgba(30, 144, 255, 0.08);
+}
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    background: var(--bg-primary);
+    color: var(--text-primary);
+
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+    transition: var(--transition);
+
+    overflow-x: hidden;
+}
+
+/* =========================
+   MATRIX CANVAS
+========================= */
+
+#matrixCanvas {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: -1;
+
+    opacity: 0.15;
+
+    pointer-events: none;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar-custom {
+
+    background: rgba(0, 0, 0, 0.65);
+
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid var(--border);
+
+    transition: var(--transition);
+}
+
+[data-theme="light"] .navbar-custom {
+
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.navbar-brand {
+
+    color: var(--cyan) !important;
+
+    font-size: 1.4rem;
+
+    text-shadow: 0 0 10px var(--cyan);
+}
+
+.nav-link {
+
+    color: var(--text-primary) !important;
+
+    font-weight: 500;
+
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+
+    color: var(--cyan) !important;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    padding-top: 120px;
+
+    padding-bottom: 60px;
+}
+
+.hero h1 {
+
+    font-size: 3rem;
+
+    font-weight: 800;
+
+    color: var(--cyan);
+
+    text-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+}
+
+.hero h3 {
+
+    color: var(--yellow);
+}
+
+.hero p {
+
+    color: var(--text-secondary);
+
+    line-height: 1.8;
+
+    font-size: 1.1rem;
+}
+
+.profile-img {
+
+    width: 320px;
+    height: 320px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 4px solid var(--cyan);
+
+    box-shadow:
+        0 0 20px rgba(0, 229, 255, 0.5),
+        0 0 40px rgba(0, 229, 255, 0.3);
+
+    transition: var(--transition);
+}
+
+.profile-img:hover {
+
+    transform: scale(1.05);
+}
+
+/* =========================
+   BOTONES
+========================= */
+
+.btn-info {
+
+    background: var(--blue);
+
+    border: none;
+
+    color: white;
+
+    font-weight: bold;
+
+    transition: var(--transition);
+}
+
+.btn-info:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow: var(--shadow);
+}
+
+.btn-outline-info {
+
+    border: 1px solid var(--cyan);
+
+    color: var(--cyan);
+}
+
+.btn-outline-info:hover {
+
+    background: var(--cyan);
+
+    color: black;
+}
+
+/* =========================
+   SECCIONES
+========================= */
+
+.section-padding {
+
+    padding: 100px 0;
+}
+
+.section-title {
+
+    text-align: center;
+
+    margin-bottom: 50px;
+
+    font-size: 2.5rem;
+
+    color: var(--cyan);
+
+    font-weight: bold;
+
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+}
+
+/* =========================
+   STACK
+========================= */
+
+.tech-card {
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border);
+
+    border-radius: 20px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    transition: var(--transition);
+
+    backdrop-filter: blur(8px);
+}
+
+.tech-card:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow: var(--shadow);
+}
+
+.tech-card i {
+
+    font-size: 3rem;
+
+    margin-bottom: 15px;
+
+    color: var(--cyan);
+}
+
+.tech-card h5 {
+
+    color: var(--text-primary);
+}
+
+/* =========================
+   PROYECTOS
+========================= */
+
+.project-card {
+
+    background: var(--card-bg);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    border: 1px solid var(--border);
+
+    transition: var(--transition);
+
+    height: 100%;
+}
+
+.project-card:hover {
+
+    transform: translateY(-10px);
+
+    box-shadow: var(--shadow);
+}
+
+.project-card img {
+
+    width: 100%;
+
+    height: 240px;
+
+    object-fit: cover;
+}
+
+.project-card h5 {
+
+    padding: 20px;
+
+    text-align: center;
+
+    color: var(--text-primary);
+}
+
+/* =========================
+   EXPERIENCIA
+========================= */
+
+.exp-card {
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border);
+
+    border-radius: 20px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    transition: var(--transition);
+
+    height: 100%;
+}
+
+.exp-card:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow: var(--shadow);
+}
+
+.exp-card h4 {
+
+    color: var(--cyan);
+}
+
+.exp-card h6 {
+
+    color: var(--yellow);
+}
+
+/* =========================
+   VIDEOS
+========================= */
+
+.video-card {
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--border);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    transition: var(--transition);
+}
+
+.video-card:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow: var(--shadow);
+}
+
+.video-card h5 {
+
+    padding: 15px;
+
+    text-align: center;
+
+    color: var(--text-primary);
+}
+
+.ratio iframe {
+
+    border: none;
+}
+
+/* =========================
+   FORMULARIO
+========================= */
+
+.contact-card {
+
+    background: var(--card-bg);
+
+    border-radius: 20px;
+
+    border: 1px solid var(--border);
+
+    padding: 40px;
+
+    max-width: 800px;
+
+    margin: auto;
+
+    backdrop-filter: blur(8px);
+}
+
+.form-control {
+
+    background: var(--bg-secondary);
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+
+    padding: 12px;
+}
+
+.form-control:focus {
+
+    background: var(--bg-secondary);
+
+    color: var(--text-primary);
+
+    border-color: var(--cyan);
+
+    box-shadow:
+        0 0 10px rgba(0, 229, 255, 0.4);
+}
+
+.form-label {
+
+    color: var(--text-primary);
+
+    font-weight: 600;
+}
+
+/* =========================
+   MENSAJE ENVIADO
+========================= */
+
+#successMessage {
+
+    display: none;
+
+    margin-top: 20px;
+
+    text-align: center;
+
+    font-weight: bold;
+
+    color: var(--green);
+
+    font-size: 1.1rem;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+
+    background: var(--bg-secondary);
+
+    padding: 50px 0;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+}
+
+.footer h4 {
+
+    color: var(--cyan);
+}
+
+.social-icons a {
+
+    color: var(--text-primary);
+
+    font-size: 1.8rem;
+
+    margin: 0 10px;
+
+    transition: var(--transition);
+}
+
+.social-icons a:hover {
+
+    color: var(--cyan);
+
+    text-shadow: 0 0 15px var(--cyan);
+}
+
+.back-top {
+
+    margin-top: 20px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 992px) {
+
+    .hero {
+
+        text-align: center;
+    }
+
+    .profile-img {
+
+        width: 250px;
+        height: 250px;
+
+        margin-top: 30px;
+    }
+
+    .hero h1 {
+
+        font-size: 2.4rem;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .hero h1 {
+
+        font-size: 2rem;
+    }
+
+    .hero h3 {
+
+        font-size: 1.2rem;
+    }
+
+    .section-title {
+
+        font-size: 2rem;
+    }
+
+    .project-card img {
+
+        height: 220px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .profile-img {
+
+        width: 200px;
+        height: 200px;
+    }
+
+    .hero p {
+
+        font-size: 1rem;
+    }
+
+    .tech-card {
+
+        padding: 20px;
+    }
+}
